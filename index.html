@@ -122,7 +122,7 @@
   .cols .box{margin-bottom:0}
   label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
   label.f span{color:var(--muted);font-weight:500}
-  textarea,input[type="text"],input[type="number"],input[type="date"],select{
+  textarea,input[type="text"],input[type="number"],input[type="date"],input[type="time"],select{
     width:100%;background:var(--surface2);border:1.5px solid var(--line);border-radius:11px;
     padding:11px 13px;font-size:15px;outline:none}
   textarea:focus,input:focus,select:focus{border-color:var(--accent)}
@@ -245,6 +245,52 @@
   .stat-grid div{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
   .stat-grid b{display:block;font-size:21px;font-weight:900;line-height:1.3}
   .stat-grid span{color:var(--muted);font-size:12.5px}
+  /* ---------- 追加ツール共通 ---------- */
+  .canvas-stage{position:relative;background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .canvas-stage canvas{display:block;width:100%;height:auto}
+  #mosaicCanvas{touch-action:none;cursor:crosshair}
+  .diff-out{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2);
+    font-size:14.5px;line-height:1.65}
+  .diff-out .dline{display:flex;gap:10px;padding:5px 12px;white-space:pre-wrap;word-break:break-word}
+  .diff-out .dline .sign{flex:none;width:1em;font-weight:900;text-align:center}
+  .diff-out .dline.add{background:color-mix(in srgb,var(--good) 14%,transparent)}
+  .diff-out .dline.add .sign{color:var(--good)}
+  .diff-out .dline.del{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+  .diff-out .dline.del .sign{color:var(--bad)}
+  .diff-out .dline.same{color:var(--muted)}
+  .diff-inline{padding:14px 16px;white-space:pre-wrap;word-break:break-word}
+  .diff-inline ins{background:color-mix(in srgb,var(--good) 22%,transparent);color:inherit;
+    text-decoration:none;border-radius:3px;padding:0 1px}
+  .diff-inline del{background:color-mix(in srgb,var(--bad) 18%,transparent);color:inherit;
+    text-decoration:line-through;border-radius:3px;padding:0 1px}
+  .shift-row{display:grid;grid-template-columns:1.2fr .9fr .9fr .7fr .6fr auto;gap:10px;align-items:end;
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:12px}
+  .shift-row label.f{font-size:12.5px;margin-bottom:4px}
+  .shift-row input{padding:9px 10px}
+  .shift-row .btn{padding:9px 12px}
+  @media (max-width:720px){
+    .shift-row{grid-template-columns:1fr 1fr}
+    .shift-row .sname{grid-column:1/-1}
+  }
+  .thumb-list{display:grid;gap:9px;margin-top:14px}
+  .thumb-row{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);
+    border-radius:11px;padding:8px 10px 8px 8px;flex-wrap:wrap}
+  .thumb-row img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none;background:#fff}
+  .thumb-row .fname{flex:1;min-width:140px;font-weight:700;font-size:14.5px;word-break:break-all}
+  .thumb-row .fmeta{color:var(--muted);font-size:12.5px;display:block;font-weight:500}
+  .thumb-row .btn{padding:6px 11px;font-size:13px;min-height:36px}
+  .wheel-wrap{position:relative;max-width:520px;margin:0 auto}
+  .wheel-wrap canvas{display:block;width:100%;height:auto}
+  .wheel-pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:2;
+    width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;
+    border-top:26px solid var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .winner-list{display:grid;gap:9px;margin-top:14px}
+  .winner-item{display:flex;align-items:center;gap:13px;background:var(--accent-soft);border:1.5px solid var(--accent);
+    border-radius:12px;padding:13px 16px;font-weight:900;font-size:17px;word-break:break-all}
+  .winner-item .rank{flex:none;background:var(--accent);color:var(--accent-ink);width:30px;height:30px;
+    border-radius:50%;display:grid;place-items:center;font-size:14px}
+  .history-list{margin:12px 0 0;padding-left:1.4em;color:var(--muted);font-size:14.5px}
+  .history-list li{margin:3px 0;word-break:break-all}
   @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:720px){
     .hero{padding-top:28px}
@@ -268,7 +314,7 @@
         <p class="lead">集計・整形・ファイル変換・計算など、日常のちょっとした手間を減らすツールを用途ごとに集めました。WordやExcelをPDFにする変換もできます。インストールも登録も不要で、そのまま使えます。</p>
         <div class="searchbox">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="search" type="text" placeholder="ツールを探す（例：PDF変換、CSV、QRコード）" aria-label="ツールを探す">
+          <input id="search" type="text" placeholder="ツールを探す（例：モザイク、バイト給料、ルーレット）" aria-label="ツールを探す">
           <span class="count" id="searchCount"></span>
         </div>
         <div class="hero-stats">
@@ -1342,6 +1388,315 @@
       <p class="note">上限は、住民税の所得割額と所得税率から計算した概算です。住宅ローン控除などの税額控除がある場合や、年収が大きく変わる場合は上限も変わります。上限を超えた分は自己負担になるため、少し余裕を持った金額がおすすめです。確定申告が不要な給与所得者は、寄付先が5自治体以内ならワンストップ特例制度が使えます（申請書の提出が必要です）。医療費控除などで確定申告をする年は、ワンストップ特例は使えず申告に含める必要があります。</p>
     </section>
 
+    <!-- 画像モザイク・ぼかし -->
+    <section class="panel" id="panel-mosaic">
+      <div class="box">
+        <div class="drop" id="mosaicDrop" role="button" tabindex="0">
+          <b>画像をここにドロップ / タップして選択</b>
+          顔や住所・名前などを隠して保存できます。画像は送信されません。
+        </div>
+        <input class="hidden-file" type="file" id="mosaicFile" accept="image/*">
+        <div class="msg" id="mosaicMsg"></div>
+        <div id="mosaicWork" hidden>
+          <div class="cols" style="margin-top:18px">
+            <div>
+              <label class="f">加工する画像 <span id="mosaicHint">（隠したい場所をドラッグで囲んでください）</span></label>
+              <div class="canvas-stage"><canvas id="mosaicCanvas"></canvas></div>
+              <div class="stat-row" id="mosaicStats" style="margin-top:12px"></div>
+            </div>
+            <div>
+              <label class="f">隠し方</label>
+              <div class="seg" id="mosaicEffect">
+                <button data-v="mosaic" aria-pressed="true">モザイク</button>
+                <button data-v="blur" aria-pressed="false">ぼかし</button>
+                <button data-v="black" aria-pressed="false">黒塗り</button>
+              </div>
+              <div style="margin-top:16px">
+                <label class="f">囲み方</label>
+                <div class="seg" id="mosaicShape">
+                  <button data-v="rect" aria-pressed="true">四角で囲む</button>
+                  <button data-v="brush" aria-pressed="false">ブラシでなぞる</button>
+                </div>
+              </div>
+              <div style="margin-top:16px" id="mosaicStrengthWrap">
+                <label class="f" for="mosaicStrength">強さ <span id="mosaicStrengthVal">18</span></label>
+                <input type="range" id="mosaicStrength" min="4" max="64" value="18">
+                <p class="note" style="margin-top:2px">大きいほど粗く・強く隠れます。文字が読めなくなるまで上げてください。</p>
+              </div>
+              <div style="margin-top:8px" id="mosaicBrushWrap" hidden>
+                <label class="f" for="mosaicBrush">ブラシの太さ <span id="mosaicBrushVal">60</span></label>
+                <input type="range" id="mosaicBrush" min="10" max="240" value="60">
+              </div>
+              <div class="btnrow">
+                <button class="btn" id="mosaicUndo">1つ戻す</button>
+                <button class="btn" id="mosaicReset">最初に戻す</button>
+              </div>
+              <div style="margin-top:16px">
+                <label class="f">保存形式</label>
+                <div class="seg" id="mosaicFormat">
+                  <button data-v="image/png" aria-pressed="true">PNG</button>
+                  <button data-v="image/jpeg" aria-pressed="false">JPEG</button>
+                </div>
+              </div>
+              <div class="btnrow">
+                <button class="btn primary" id="mosaicDownload" style="padding:13px 26px;font-size:16px">加工してダウンロード</button>
+              </div>
+              <p class="note">モザイクやぼかしが弱いと、拡大や加工で元の文字・顔が推測できる場合があります。個人情報は黒塗りか、強めのモザイクが安心です。大きな画像は長辺2400pxまで縮小して処理します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- バイト給料・勤務時間 -->
+    <section class="panel" id="panel-baito">
+      <div class="cols">
+        <div class="box">
+          <h3>時給とシフトを入れる</h3>
+          <div class="field-grid">
+            <div>
+              <label class="f" for="baitoWage">時給（円）</label>
+              <input type="number" id="baitoWage" value="1100" min="0" step="10" inputmode="numeric">
+            </div>
+            <div>
+              <label class="f" for="baitoTransport">交通費 <span>（1回あたり・円）</span></label>
+              <input type="number" id="baitoTransport" value="0" min="0" step="10" inputmode="numeric">
+            </div>
+            <div>
+              <label class="f" for="baitoAllowance">その他の手当 <span>（月額・円）</span></label>
+              <input type="number" id="baitoAllowance" value="0" min="0" step="100" inputmode="numeric">
+            </div>
+            <div>
+              <label class="f">割増率</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <span style="font-size:13px;color:var(--muted);flex:none">残業</span>
+                <input type="number" id="baitoOtRate" value="25" min="0" max="100" step="5" inputmode="numeric" aria-label="残業割増率（%）">
+                <span style="font-size:13px;color:var(--muted);flex:none">%・深夜</span>
+                <input type="number" id="baitoNightRate" value="25" min="0" max="100" step="5" inputmode="numeric" aria-label="深夜割増率（%）">
+                <span style="font-size:13px;color:var(--muted);flex:none">%</span>
+              </div>
+            </div>
+          </div>
+          <div id="baitoRows"></div>
+          <div class="btnrow">
+            <button class="btn" id="baitoAdd">＋ シフトを追加</button>
+          </div>
+          <p class="note">同じ時間帯のシフトは「日数」にまとめて入れられます。終了が開始より早い場合は、翌日まで働く夜勤として計算します。休憩は勤務時間から差し引き、深夜時間への割り振りは全体への比例配分で概算します。</p>
+        </div>
+        <div class="box">
+          <h3>1か月の給料の目安</h3>
+          <div class="tax-total">
+            <div class="result-sub">支給額の合計（税金・社会保険料を引く前）</div>
+            <div class="result-big" id="baitoTotal">–</div>
+            <div class="result-sub" id="baitoTotalSub"></div>
+          </div>
+          <div id="baitoTable"></div>
+          <div class="msg" id="baitoMsg"></div>
+          <div class="btnrow">
+            <button class="btn primary" id="baitoCopy">結果をコピー</button>
+            <button class="btn" data-open="tax-salary">税金・手取りの計算はこちら →</button>
+          </div>
+        </div>
+      </div>
+      <p class="note">残業割増は1日8時間を超えた分、深夜割増は22時から翌5時までの分に付けています（重なる時間は両方付きます）。週40時間超の残業、休日出勤の割増、勤務先独自の手当・控除（所得税、雇用保険料など）は含みません。実際の給与明細とは端数処理などで少しずれることがあります。</p>
+    </section>
+
+    <!-- テキスト差分チェック -->
+    <section class="panel" id="panel-diff">
+      <div class="cols">
+        <div class="box">
+          <label class="f" for="diffA">元の文章（A）</label>
+          <textarea id="diffA" rows="11" placeholder="変更前の文章を貼り付け"></textarea>
+          <div class="stat-row" id="diffAStats" style="margin-top:12px"></div>
+        </div>
+        <div class="box">
+          <label class="f" for="diffB">新しい文章（B）</label>
+          <textarea id="diffB" rows="11" placeholder="変更後の文章を貼り付け"></textarea>
+          <div class="stat-row" id="diffBStats" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:16px">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end;justify-content:space-between">
+          <div>
+            <label class="f">比べ方</label>
+            <div class="seg" id="diffMode">
+              <button data-v="line" aria-pressed="true">行ごと</button>
+              <button data-v="word" aria-pressed="false">単語ごと</button>
+              <button data-v="char" aria-pressed="false">1文字ごと</button>
+            </div>
+          </div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="toggle" id="diffIgnoreSpace" aria-pressed="false">空白の違いを無視</button>
+            <button class="toggle" id="diffIgnoreCase" aria-pressed="false">大文字・小文字を無視</button>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="diffRun" style="padding:12px 26px;font-size:15.5px">差分をチェック</button>
+          <button class="btn" id="diffSample">サンプルで試す</button>
+          <button class="btn" id="diffSwap">AとBを入れ替え</button>
+          <button class="btn" id="diffClear">クリア</button>
+        </div>
+        <div class="msg" id="diffMsg"></div>
+        <div id="diffResultWrap" hidden>
+          <div class="stat-row" id="diffStats" style="margin:18px 0 12px"></div>
+          <div class="diff-out" id="diffOut" aria-label="差分の表示"></div>
+          <div class="btnrow">
+            <button class="btn primary" id="diffCopy">差分をコピー</button>
+          </div>
+          <p class="note">緑がBで追加された部分、赤がAから削除された部分です。コピーすると、追加は「+」、削除は「-」付きのテキストになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 画像→PDF変換 -->
+    <section class="panel" id="panel-image-pdf">
+      <div class="box">
+        <h3>1. 画像を選ぶ <span style="color:var(--muted);font-weight:500;font-size:13px">複数まとめて選べます。並び順は ↑↓、向きは「回転」で変えられます</span></h3>
+        <div class="drop" id="ipdfDrop" role="button" tabindex="0">
+          <b>画像をここにドロップ / タップして選択</b>
+          写真・スクリーンショット・レシートなどを1つのPDFにまとめます。画像は送信されません。
+        </div>
+        <input class="hidden-file" type="file" id="ipdfFile" multiple accept="image/*">
+        <div class="thumb-list" id="ipdfList"></div>
+        <div class="msg" id="ipdfMsg"></div>
+      </div>
+      <div class="box">
+        <h3>2. PDFの設定</h3>
+        <div class="field-grid">
+          <div>
+            <label class="f">用紙サイズ</label>
+            <div class="seg" id="ipdfSize">
+              <button data-v="a4" aria-pressed="true">A4</button>
+              <button data-v="b5" aria-pressed="false">B5</button>
+              <button data-v="letter" aria-pressed="false">Letter</button>
+            </div>
+          </div>
+          <div>
+            <label class="f">用紙の向き</label>
+            <div class="seg" id="ipdfOrient">
+              <button data-v="auto" aria-pressed="true">画像に合わせる</button>
+              <button data-v="portrait" aria-pressed="false">縦</button>
+              <button data-v="landscape" aria-pressed="false">横</button>
+            </div>
+          </div>
+          <div>
+            <label class="f">1ページの枚数</label>
+            <div class="seg" id="ipdfPerPage">
+              <button data-v="1" aria-pressed="true">1枚</button>
+              <button data-v="2" aria-pressed="false">2枚</button>
+              <button data-v="4" aria-pressed="false">4枚</button>
+            </div>
+          </div>
+          <div>
+            <label class="f">画像の収め方</label>
+            <div class="seg" id="ipdfFit">
+              <button data-v="contain" aria-pressed="true">全体を収める</button>
+              <button data-v="fill" aria-pressed="false">いっぱいに敷く（切り抜き）</button>
+            </div>
+          </div>
+          <div>
+            <label class="f">余白</label>
+            <div class="seg" id="ipdfMargin">
+              <button data-v="0" aria-pressed="false">なし</button>
+              <button data-v="24" aria-pressed="true">小さめ</button>
+              <button data-v="48" aria-pressed="false">標準</button>
+            </div>
+          </div>
+          <div>
+            <label class="f" for="ipdfName">ファイル名</label>
+            <input type="text" id="ipdfName" value="画像まとめ">
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="toggle" id="ipdfPageNum" aria-pressed="false">ページ番号を入れる</button>
+        </div>
+        <div class="stat-row" id="ipdfStats" style="margin-top:14px"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="ipdfConvert" style="padding:13px 26px;font-size:16px">PDFに変換してダウンロード</button>
+          <button class="btn" id="ipdfClear">画像をクリア</button>
+        </div>
+        <p class="note">WordやExcelもPDFにしたい場合は<a href="#file-pdf" data-open="file-pdf">ファイル→PDF変換</a>を使ってください。大きな画像は長辺2000pxまで縮小して埋め込むため、PDFの容量が膨らみにくくなります。</p>
+      </div>
+    </section>
+
+    <!-- ルーレット・抽選 -->
+    <section class="panel" id="panel-roulette">
+      <div class="cols">
+        <div class="box">
+          <label class="f" for="rlEntries">候補を1行に1つ入れる <span>（名前・景品・順番決めのメンバーなど）</span></label>
+          <textarea id="rlEntries" rows="9" placeholder="りんご&#10;みかん&#10;ぶどう&#10;もも"></textarea>
+          <p class="note">当たる確率を変えたいときは「特賞*3」のように、名前の後ろに *数字 で重みを付けられます（付けない場合は1）。</p>
+          <div class="btnrow">
+            <button class="btn" id="rlSample">サンプルを入れる</button>
+            <button class="btn" id="rlShuffle">候補をシャッフル</button>
+            <button class="btn" id="rlClearEntries">クリア</button>
+          </div>
+          <div style="margin-top:18px">
+            <label class="f">やり方</label>
+            <div class="seg" id="rlMode">
+              <button data-v="wheel" aria-pressed="true">ルーレットを回す</button>
+              <button data-v="draw" aria-pressed="false">一気に抽選する</button>
+            </div>
+          </div>
+          <div id="rlDrawOpts" hidden>
+            <div class="field-grid" style="margin-top:16px">
+              <div>
+                <label class="f" for="rlWinners">当選人数・選ぶ数</label>
+                <input type="number" id="rlWinners" value="3" min="1" max="100" step="1" inputmode="numeric">
+              </div>
+              <div>
+                <label class="f">同じ人の重複当選</label>
+                <div class="seg" id="rlDup">
+                  <button data-v="no" aria-pressed="true">なし</button>
+                  <button data-v="yes" aria-pressed="false">あり</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="rlWheelOpts" style="margin-top:16px">
+            <button class="toggle" id="rlRemoveWinner" aria-pressed="false">当たった候補を次回から除く（順番決め用）</button>
+          </div>
+          <div class="msg" id="rlMsg"></div>
+        </div>
+        <div class="box">
+          <div id="rlWheelWrap">
+            <div class="wheel-wrap">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <canvas id="rlCanvas" width="640" height="640" aria-label="ルーレット"></canvas>
+            </div>
+            <div class="btnrow" style="justify-content:center">
+              <button class="btn primary" id="rlSpin" style="padding:14px 40px;font-size:17px">回す！</button>
+            </div>
+          </div>
+          <div id="rlDrawWrap" hidden>
+            <div style="text-align:center;padding:18px 0 4px">
+              <div class="result-sub">抽選結果がここに出ます</div>
+              <div class="result-big" id="rlDrawFace" style="min-height:1.3em">？</div>
+            </div>
+            <div class="btnrow" style="justify-content:center">
+              <button class="btn primary" id="rlDraw" style="padding:14px 40px;font-size:17px">抽選する！</button>
+            </div>
+          </div>
+          <div id="rlResultWrap" hidden>
+            <h3 style="margin-top:20px" id="rlResultTitle">結果</h3>
+            <div class="winner-list" id="rlWinnersList"></div>
+            <div class="btnrow">
+              <button class="btn primary" id="rlCopy">結果をコピー</button>
+            </div>
+          </div>
+          <div id="rlHistoryWrap" hidden>
+            <h3 style="margin-top:22px">これまでの結果</h3>
+            <ol class="history-list" id="rlHistory"></ol>
+            <div class="btnrow">
+              <button class="btn" id="rlCopyHistory">履歴をコピー</button>
+              <button class="btn" id="rlResetHistory">履歴をリセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">抽選はこのブラウザの中だけで行われ、候補が外部に送信されることはありません。結果は画面を開いている間だけ保持されます。</p>
+    </section>
+
     <!-- チェックリスト -->
     <section class="panel" id="panel-checklist">
       <div class="box">
@@ -1416,7 +1771,12 @@ var ICONS = {
   ruler:'<rect x="3" y="9" width="18" height="7" rx="1"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16.5 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/>',
   gift:'<rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10c-4 0-5-1.5-5-3s1.2-3 2.7-2.4C11.5 5.3 12 8 12 10zM12 10c4 0 5-1.5 5-3s-1.2-3-2.7-2.4C12.5 5.3 12 8 12 10z"/>',
-  checklist:'<rect x="6" y="4" width="13" height="17" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 11l1.8 1.8L15 9M9.5 17h5.5"/>'
+  checklist:'<rect x="6" y="4" width="13" height="17" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 11l1.8 1.8L15 9M9.5 17h5.5"/>',
+  mosaic:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h6M3 15h6M9 3v18M15 3v6M15 15v6M9 9h12M9 15h12"/><rect x="15" y="9" width="6" height="6" fill="currentColor" opacity=".25"/>',
+  briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18M12 12v3"/>',
+  diff:'<rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/><path d="M5.5 9h3M7 7.5v3M15.5 15h3"/>',
+  images:'<rect x="7" y="7" width="14" height="14" rx="2"/><path d="M7 17l4-4 3 3 2.5-2.5L21 18M3 17V5a2 2 0 0 1 2-2h12"/><circle cx="11" cy="11" r="1.4"/>',
+  roulette:'<circle cx="12" cy="12" r="9"/><path d="M12 12 12 3M12 12l7.8 4.5M12 12l-7.8 4.5M12 12 5.6 5.6M12 12l6.4-6.4"/><circle cx="12" cy="12" r="1.6"/>'
 };
 var TOOLS = [
   { id:"csv", icon:"table", cat:"データ集計", name:"CSV集計・グループ集計",
@@ -1428,18 +1788,27 @@ var TOOLS = [
   { id:"pdf", icon:"pdf", cat:"ファイル・PDF", name:"PDF結合・分割",
     desc:"複数のPDFを1つに結合したり、必要なページだけ抜き出したり、1ページずつに分けたり。並び替えもできます。",
     keys:"pdf 結合 分割 抽出 ページ まとめる 分ける zip" },
+  { id:"image-pdf", icon:"images", cat:"ファイル・PDF", name:"画像→PDF変換（写真をまとめる）",
+    desc:"写真やスクリーンショットを複数まとめて1つのPDFに。並び替え・回転、1ページに2枚・4枚の配置、余白や向きの指定もできます。",
+    keys:"画像 写真 pdf 変換 まとめる jpg png スクリーンショット 提出 レシート 領収書" },
   { id:"text", icon:"text", cat:"テキスト", name:"テキスト整形",
     desc:"重複行・空行の削除、並べ替え、行番号付け、全角→半角など。リストの掃除が一瞬で終わります。",
     keys:"テキスト 整形 重複 空行 ソート 並べ替え 行番号 全角 半角 文字数 リスト" },
   { id:"charcount", icon:"count", cat:"テキスト", name:"文字数カウント・原稿用紙換算",
     desc:"文字数・行数・段落数を数えて、400字詰め原稿用紙の枚数や読み上げ時間、目標文字数までの残りも分かります。",
     keys:"文字数 カウント 数える 原稿用紙 レポート 目標 読み上げ 発表" },
+  { id:"diff", icon:"diff", cat:"テキスト", name:"テキスト差分チェック",
+    desc:"2つの文章を比べて、追加・削除された部分を色付け表示。行ごと・単語ごと・1文字ごとに切り替えられます。",
+    keys:"差分 diff 比較 違い チェック 文章 レポート コード 変更 修正" },
   { id:"image", icon:"image", cat:"画像・メディア", name:"画像リサイズ・圧縮",
     desc:"写真のサイズを小さくして軽くする。JPEG / PNG / WebPへの変換もでき、アップロード不要です。",
     keys:"画像 写真 リサイズ 圧縮 縮小 jpeg png webp 変換 軽く" },
   { id:"bgremove", icon:"wand", cat:"画像・メディア", name:"画像の背景を透過（簡易）",
     desc:"白背景などの単色背景を消して透過PNGに。消したい色をタップで選び、強さも調整できます。",
     keys:"画像 背景 透過 切り抜き 透明 png 白背景 ロゴ 商品写真" },
+  { id:"mosaic", icon:"mosaic", cat:"画像・メディア", name:"画像モザイク・ぼかし",
+    desc:"顔や住所・名前などの個人情報を、四角で囲むかブラシでなぞってモザイク・ぼかし・黒塗りに。SNS投稿前の加工に。",
+    keys:"画像 モザイク ぼかし 黒塗り 顔 個人情報 隠す プライバシー sns 加工" },
   { id:"json", icon:"braces", cat:"開発・Web", name:"JSON整形・チェック",
     desc:"読みにくいJSONを見やすく整形したり1行に圧縮したり。構文エラーもその場で分かります。",
     keys:"json 整形 フォーマット 圧縮 チェック 検証 api" },
@@ -1470,6 +1839,9 @@ var TOOLS = [
   { id:"loan", icon:"bank", cat:"税金・お金", name:"ローン返済・借入可能額計算",
     desc:"年収・月収と借入額・金利・期間から、毎月の返済額と返済負担率を計算。無理のない借入額の目安や総量規制のチェックもできます。",
     keys:"ローン 借入 返済 金利 住宅ローン カードローン 自動車ローン マイカーローン 審査 返済負担率 総量規制 年収 月収 借りられる" },
+  { id:"baito", icon:"briefcase", cat:"税金・お金", name:"バイト給料・勤務時間計算",
+    desc:"時給とシフト（開始・終了・休憩・日数）を入れると、月の給料の目安を計算。1日8時間超の残業割増と深夜手当（22時〜5時）にも対応。",
+    keys:"バイト アルバイト 給料 時給 シフト 勤務時間 深夜手当 残業代 月給 パート 給与" },
   { id:"date", icon:"calendar", cat:"日常・計算", name:"日付・期限計算",
     desc:"締切まであと何日か、○日後は何月何日か。平日の数もあわせて分かります。",
     keys:"日付 期限 締切 何日 計算 カレンダー 平日" },
@@ -1482,6 +1854,9 @@ var TOOLS = [
   { id:"qr", icon:"qr", cat:"日常・計算", name:"QRコード作成",
     desc:"URL・テキストはもちろん、Wi-Fi接続・メール・電話のQRコードも作成。色やサイズを選んでPNGで保存できます。",
     keys:"qr qrコード 作成 url wifi wi-fi メール 電話 png" },
+  { id:"roulette", icon:"roulette", cat:"日常・計算", name:"ルーレット・抽選",
+    desc:"名前や景品を入れてルーレットを回したり、複数人を一気に抽選したり。順番決めやプレゼント抽選にそのまま使えます。",
+    keys:"ルーレット 抽選 くじ 景品 順番決め 当選 ランダム 選ぶ じゃんけん 代わり" },
   { id:"password", icon:"key", cat:"集中・安全", name:"パスワード生成",
     desc:"長さと文字の種類を選んで、安全なパスワードをまとめて生成。送信・保存はされません。",
     keys:"パスワード 生成 安全 セキュリティ ランダム" },
@@ -4362,6 +4737,919 @@ $("pdfSplitRun").addEventListener("click", function(){
   });
 });
 
+/* ================= 画像モザイク・ぼかし ================= */
+var mosaicImg = null, mosaicName = "image", mosaicEffect = "mosaic",
+    mosaicShape = "rect", mosaicFormat = "image/png",
+    mosaicHistory = [], mosaicOriginal = null, mosaicDrag = null;
+function mosaicCanvasEl(){ return $("mosaicCanvas"); }
+function mosaicSnapshot(){
+  var c = mosaicCanvasEl(), copy = document.createElement("canvas");
+  copy.width = c.width; copy.height = c.height;
+  copy.getContext("2d").drawImage(c, 0, 0);
+  return copy;
+}
+function mosaicPushHistory(){
+  mosaicHistory.push(mosaicSnapshot());
+  if (mosaicHistory.length > 20) mosaicHistory.shift();
+}
+function mosaicPixelate(ctx, src, out, strength){
+  var block = Math.max(4, strength);
+  var sw = Math.max(1, Math.round(out.width / block));
+  var sh = Math.max(1, Math.round(out.height / block));
+  var small = document.createElement("canvas");
+  small.width = sw; small.height = sh;
+  small.getContext("2d").drawImage(src, 0, 0, sw, sh);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(small, 0, 0, sw, sh, 0, 0, out.width, out.height);
+}
+function mosaicEffectCanvas(){
+  /* 現在の画像全体に加工をかけた版を作る。囲んだ範囲だけこれを貼る */
+  var c = mosaicCanvasEl(), strength = +$("mosaicStrength").value;
+  var out = document.createElement("canvas");
+  out.width = c.width; out.height = c.height;
+  var ctx = out.getContext("2d");
+  if (mosaicEffect === "black"){
+    ctx.fillStyle = "#111111"; ctx.fillRect(0, 0, out.width, out.height);
+  } else if (mosaicEffect === "blur" && "filter" in ctx){
+    var r = Math.max(2, strength);
+    ctx.filter = "blur(" + r + "px)";
+    if (String(ctx.filter).indexOf("blur") !== -1){
+      /* 縁が透けないよう少し拡大して描く */
+      ctx.drawImage(c, -r * 2, -r * 2, out.width + r * 4, out.height + r * 4);
+      ctx.filter = "none";
+      return out;
+    }
+    ctx.filter = "none";
+    /* ぼかしが効かない環境では、下のモザイク処理に落とす（隠れないままにしない） */
+    mosaicPixelate(ctx, c, out, strength);
+  } else if (mosaicEffect === "blur"){
+    mosaicPixelate(ctx, c, out, strength);
+  } else {
+    mosaicPixelate(ctx, c, out, strength);
+  }
+  return out;
+}
+function loadMosaicFile(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type)){ showMsg("mosaicMsg", "画像ファイルを選んでください。"); return; }
+  hideMsg("mosaicMsg");
+  mosaicName = (file.name || "image").replace(/\.[^.]+$/, "");
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    mosaicImg = img;
+    var maxEdge = 2400;
+    var scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = mosaicCanvasEl();
+    c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    mosaicOriginal = mosaicSnapshot();
+    mosaicHistory = [];
+    $("mosaicWork").hidden = false;
+    $("mosaicStats").innerHTML =
+      '<div><b>' + c.width + ' × ' + c.height + '</b><span>加工サイズ（px）</span></div>' +
+      '<div><b>' + fmtBytes(file.size) + '</b><span>元の容量</span></div>';
+    if (scale < 1) showMsg("mosaicMsg", "大きな画像のため、長辺2400pxに縮小して加工します。", true);
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = function(){ showMsg("mosaicMsg", "この画像は読み込めませんでした。"); };
+  img.src = url;
+}
+function mosaicPos(e){
+  var c = mosaicCanvasEl(), rect = c.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * c.width / rect.width,
+    y: (e.clientY - rect.top) * c.height / rect.height
+  };
+}
+function mosaicStampBrush(ctx, effected, from, to){
+  var radius = (+$("mosaicBrush").value) / 2;
+  var dist = Math.hypot(to.x - from.x, to.y - from.y);
+  var steps = Math.max(1, Math.ceil(dist / Math.max(4, radius / 3)));
+  for (var i = 0; i <= steps; i++){
+    var x = from.x + (to.x - from.x) * i / steps;
+    var y = from.y + (to.y - from.y) * i / steps;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(effected, 0, 0);
+    ctx.restore();
+  }
+}
+(function(){
+  var c = mosaicCanvasEl();
+  c.addEventListener("pointerdown", function(e){
+    if (!mosaicImg) return;
+    e.preventDefault();
+    c.setPointerCapture(e.pointerId);
+    mosaicPushHistory();
+    var p = mosaicPos(e);
+    mosaicDrag = { start:p, last:p, effected:mosaicEffectCanvas(), base:mosaicSnapshot() };
+    if (mosaicShape === "brush"){
+      mosaicStampBrush(c.getContext("2d"), mosaicDrag.effected, p, p);
+    }
+  });
+  c.addEventListener("pointermove", function(e){
+    if (!mosaicDrag) return;
+    var p = mosaicPos(e), ctx = c.getContext("2d");
+    if (mosaicShape === "brush"){
+      mosaicStampBrush(ctx, mosaicDrag.effected, mosaicDrag.last, p);
+    } else {
+      ctx.drawImage(mosaicDrag.base, 0, 0);
+      var x = Math.min(mosaicDrag.start.x, p.x), y = Math.min(mosaicDrag.start.y, p.y);
+      var w = Math.abs(p.x - mosaicDrag.start.x), h = Math.abs(p.y - mosaicDrag.start.y);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.drawImage(mosaicDrag.effected, 0, 0);
+      ctx.restore();
+      ctx.strokeStyle = "#1d4fd7"; ctx.lineWidth = Math.max(2, c.width / 400);
+      ctx.setLineDash([8, 6]); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
+    }
+    mosaicDrag.last = p;
+  });
+  function endDrag(e){
+    if (!mosaicDrag) return;
+    var ctx = c.getContext("2d");
+    if (mosaicShape === "rect"){
+      var p = mosaicPos(e);
+      var x = Math.min(mosaicDrag.start.x, p.x), y = Math.min(mosaicDrag.start.y, p.y);
+      var w = Math.abs(p.x - mosaicDrag.start.x), h = Math.abs(p.y - mosaicDrag.start.y);
+      ctx.drawImage(mosaicDrag.base, 0, 0);
+      if (w >= 4 && h >= 4){
+        ctx.save();
+        ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+        ctx.drawImage(mosaicDrag.effected, 0, 0);
+        ctx.restore();
+      } else {
+        mosaicHistory.pop();
+        toast("隠したい場所をドラッグで囲んでください");
+      }
+    }
+    mosaicDrag = null;
+  }
+  c.addEventListener("pointerup", endDrag);
+  c.addEventListener("pointercancel", function(){
+    if (mosaicDrag){ c.getContext("2d").drawImage(mosaicDrag.base, 0, 0); mosaicHistory.pop(); mosaicDrag = null; }
+  });
+})();
+wireDrop("mosaicDrop", "mosaicFile", function(files){ loadMosaicFile(files[0]); });
+segWire("mosaicEffect", function(btn){
+  mosaicEffect = btn.getAttribute("data-v");
+  $("mosaicStrengthWrap").hidden = mosaicEffect === "black";
+});
+segWire("mosaicShape", function(btn){
+  mosaicShape = btn.getAttribute("data-v");
+  $("mosaicBrushWrap").hidden = mosaicShape !== "brush";
+  $("mosaicHint").textContent = mosaicShape === "brush"
+    ? "（隠したい場所をなぞってください）" : "（隠したい場所をドラッグで囲んでください）";
+});
+segWire("mosaicFormat", function(btn){ mosaicFormat = btn.getAttribute("data-v"); });
+$("mosaicStrength").addEventListener("input", function(){ $("mosaicStrengthVal").textContent = this.value; });
+$("mosaicBrush").addEventListener("input", function(){ $("mosaicBrushVal").textContent = this.value; });
+$("mosaicUndo").addEventListener("click", function(){
+  var prev = mosaicHistory.pop();
+  if (!prev){ toast("戻せる加工がありません"); return; }
+  mosaicCanvasEl().getContext("2d").drawImage(prev, 0, 0);
+});
+$("mosaicReset").addEventListener("click", function(){
+  if (!mosaicOriginal) return;
+  mosaicPushHistory();
+  mosaicCanvasEl().getContext("2d").drawImage(mosaicOriginal, 0, 0);
+  toast("最初の状態に戻しました");
+});
+$("mosaicDownload").addEventListener("click", function(){
+  if (!mosaicImg){ toast("先に画像を選んでください"); return; }
+  var c = mosaicCanvasEl();
+  var out = c;
+  if (mosaicFormat === "image/jpeg"){
+    out = document.createElement("canvas");
+    out.width = c.width; out.height = c.height;
+    var ctx = out.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(c, 0, 0);
+  }
+  out.toBlob(function(blob){
+    if (!blob){ showMsg("mosaicMsg", "保存に失敗しました。形式を変えてみてください。"); return; }
+    download(mosaicName + "_モザイク." + (mosaicFormat === "image/jpeg" ? "jpg" : "png"), blob);
+    toast("ダウンロードしました");
+  }, mosaicFormat, 0.92);
+});
+
+/* ================= バイト給料・勤務時間 ================= */
+var baitoSummaryText = "";
+function baitoAddRow(name, start, end, breakMin, days){
+  var row = document.createElement("div");
+  row.className = "shift-row";
+  row.innerHTML =
+    '<div class="sname"><label class="f">シフト名</label>' +
+      '<input type="text" class="b-name" aria-label="シフト名" value="' + escapeHtml(name) + '" placeholder="例：平日夕方"></div>' +
+    '<div><label class="f">開始</label><input type="time" class="b-start" aria-label="開始時刻" value="' + start + '"></div>' +
+    '<div><label class="f">終了</label><input type="time" class="b-end" aria-label="終了時刻" value="' + end + '"></div>' +
+    '<div><label class="f">休憩（分）</label><input type="number" class="b-break" aria-label="休憩（分）" value="' + breakMin + '" min="0" max="600" step="5" inputmode="numeric"></div>' +
+    '<div><label class="f">日数</label><input type="number" class="b-days" aria-label="日数" value="' + days + '" min="0" max="31" step="1" inputmode="numeric"></div>' +
+    '<button class="btn b-remove" aria-label="このシフトを削除">削除</button>';
+  row.querySelector(".b-remove").addEventListener("click", function(){
+    row.remove(); calcBaito();
+  });
+  $$("input", row).forEach(function(inp){ inp.addEventListener("input", calcBaito); });
+  $("baitoRows").appendChild(row);
+}
+function baitoParseTime(v){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(v || "");
+  if (!m) return null;
+  return (+m[1]) * 60 + (+m[2]);
+}
+function baitoFmtHours(min){
+  var h = Math.floor(min / 60), m = Math.round(min % 60);
+  if (m === 60){ h++; m = 0; }
+  return h + "時間" + (m ? m + "分" : "");
+}
+function calcBaito(){
+  var wage = Math.max(0, parseFloat($("baitoWage").value) || 0);
+  var transport = Math.max(0, parseFloat($("baitoTransport").value) || 0);
+  var allowance = Math.max(0, parseFloat($("baitoAllowance").value) || 0);
+  var otRate = Math.max(0, parseFloat($("baitoOtRate").value) || 0) / 100;
+  var nightRate = Math.max(0, parseFloat($("baitoNightRate").value) || 0) / 100;
+  var rows = $$(".shift-row", $("baitoRows"));
+  var totalDays = 0, totalWork = 0, totalNight = 0, totalOt = 0;
+  var basePay = 0, otPay = 0, nightPay = 0, problems = [];
+  var detailRows = [];
+  rows.forEach(function(row, idx){
+    var name = row.querySelector(".b-name").value.trim() || ("シフト" + (idx + 1));
+    var start = baitoParseTime(row.querySelector(".b-start").value);
+    var end = baitoParseTime(row.querySelector(".b-end").value);
+    var breakMin = Math.max(0, parseFloat(row.querySelector(".b-break").value) || 0);
+    var days = Math.max(0, Math.floor(parseFloat(row.querySelector(".b-days").value) || 0));
+    if (start === null || end === null){ problems.push(name + "の時刻を入れてください"); return; }
+    var gross = end - start;
+    if (gross < 0) gross += 24 * 60; /* 夜勤 */
+    if (gross === 0){ problems.push(name + "の開始と終了が同じ時刻です"); return; }
+    if (breakMin >= gross){ problems.push(name + "の休憩が勤務時間以上になっています"); return; }
+    var work = gross - breakMin;
+    var nightGross = 0;
+    for (var t = start; t < start + gross; t++){
+      var clock = ((t % 1440) + 1440) % 1440;
+      if (clock >= 22 * 60 || clock < 5 * 60) nightGross++;
+    }
+    var night = nightGross * work / gross;
+    var ot = Math.max(0, work - 8 * 60);
+    var rowBase = wage * work / 60 * days;
+    var rowOt = wage * otRate * ot / 60 * days;
+    var rowNight = wage * nightRate * night / 60 * days;
+    totalDays += days;
+    totalWork += work * days;
+    totalNight += night * days;
+    totalOt += ot * days;
+    basePay += rowBase; otPay += rowOt; nightPay += rowNight;
+    if (days > 0) detailRows.push([name, days, work, night, ot, rowBase + rowOt + rowNight]);
+  });
+  var transportTotal = transport * totalDays;
+  var total = basePay + otPay + nightPay + transportTotal + allowance;
+  if (problems.length) showMsg("baitoMsg", problems.join(" ／ "));
+  else hideMsg("baitoMsg");
+  $("baitoTotal").textContent = wage > 0 && totalDays > 0 ? fmtYen(total) : "–";
+  $("baitoTotalSub").textContent = totalDays > 0
+    ? "勤務 " + totalDays + "日 ／ 実働 " + baitoFmtHours(totalWork)
+      + " ／ 同じペースで12か月働くと年 " + fmtYen(total * 12) + " の目安"
+    : "シフトの日数を入れると計算します";
+  var html = "";
+  if (detailRows.length){
+    html += "<table><tr><th>シフト</th><th class='num'>日数</th><th class='num'>実働/回</th><th class='num'>小計</th></tr>";
+    detailRows.forEach(function(r){
+      html += "<tr><td>" + escapeHtml(r[0])
+        + (r[3] > 0.5 ? "<br><span style='color:var(--muted);font-size:12.5px'>うち深夜 " + baitoFmtHours(r[3]) + "/回</span>" : "")
+        + (r[4] > 0.5 ? "<br><span style='color:var(--muted);font-size:12.5px'>うち残業 " + baitoFmtHours(r[4]) + "/回</span>" : "")
+        + "</td><td class='num'>" + r[1] + "日</td><td class='num'>" + baitoFmtHours(r[2])
+        + "</td><td class='num'>" + fmtYen(r[5]) + "</td></tr>";
+    });
+    html += "</table>";
+  }
+  html += "<table style='margin-top:14px'>"
+    + "<tr><td>基本給（実働 " + baitoFmtHours(totalWork) + "）</td><td class='num'>" + fmtYen(basePay) + "</td></tr>"
+    + "<tr><td>残業割増（" + baitoFmtHours(totalOt) + "）</td><td class='num'>" + fmtYen(otPay) + "</td></tr>"
+    + "<tr><td>深夜割増（" + baitoFmtHours(totalNight) + "）</td><td class='num'>" + fmtYen(nightPay) + "</td></tr>"
+    + (transportTotal ? "<tr><td>交通費（" + totalDays + "回分）</td><td class='num'>" + fmtYen(transportTotal) + "</td></tr>" : "")
+    + (allowance ? "<tr><td>その他の手当</td><td class='num'>" + fmtYen(allowance) + "</td></tr>" : "")
+    + "<tr class='total'><td>合計</td><td class='num'>" + fmtYen(total) + "</td></tr></table>";
+  $("baitoTable").innerHTML = html;
+  baitoSummaryText = "バイト給料の目安（時給" + fmtYen(wage) + "）\n"
+    + "勤務 " + totalDays + "日 ／ 実働 " + baitoFmtHours(totalWork)
+    + "（深夜 " + baitoFmtHours(totalNight) + "・残業 " + baitoFmtHours(totalOt) + "）\n"
+    + "基本給 " + fmtYen(basePay) + " ／ 残業割増 " + fmtYen(otPay)
+    + " ／ 深夜割増 " + fmtYen(nightPay)
+    + (transportTotal ? " ／ 交通費 " + fmtYen(transportTotal) : "")
+    + (allowance ? " ／ 手当 " + fmtYen(allowance) : "")
+    + "\n合計 " + fmtYen(total) + "（税金・社会保険料を引く前）";
+}
+["baitoWage","baitoTransport","baitoAllowance","baitoOtRate","baitoNightRate"].forEach(function(id){
+  $(id).addEventListener("input", calcBaito);
+});
+$("baitoAdd").addEventListener("click", function(){
+  baitoAddRow("", "17:00", "22:00", 0, 1); calcBaito();
+});
+$("baitoCopy").addEventListener("click", function(){
+  copyText(baitoSummaryText, "給料の目安をコピーしました");
+});
+baitoAddRow("平日夕方", "17:00", "22:00", 0, 8);
+baitoAddRow("土日", "10:00", "18:00", 60, 4);
+calcBaito();
+
+/* ================= テキスト差分チェック ================= */
+var diffMode = "line", diffCopyText = "";
+function diffTokens(text, mode){
+  if (mode === "line"){
+    var lines = text.replace(/\r\n?/g, "\n").split("\n");
+    if (lines.length && lines[lines.length - 1] === "" && text !== "") lines.pop();
+    return text === "" ? [] : lines;
+  }
+  if (mode === "word"){
+    return text.match(/[A-Za-z0-9_]+|\s+|[\s\S]/g) || [];
+  }
+  return Array.from(text);
+}
+function diffKey(token){
+  var k = token;
+  if ($("diffIgnoreCase").getAttribute("aria-pressed") === "true") k = k.toLowerCase();
+  if ($("diffIgnoreSpace").getAttribute("aria-pressed") === "true") k = k.replace(/\s+/g, "");
+  return k;
+}
+function diffLcs(a, b){
+  /* LCSの表を作って、共通・追加・削除の並びを返す */
+  var n = a.length, m = b.length;
+  var ka = a.map(diffKey), kb = b.map(diffKey);
+  var dp = [];
+  for (var i = 0; i <= n; i++){ dp.push(new Array(m + 1).fill(0)); }
+  for (i = n - 1; i >= 0; i--){
+    for (var j = m - 1; j >= 0; j--){
+      dp[i][j] = ka[i] === kb[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  var ops = [], x = 0, y = 0;
+  while (x < n && y < m){
+    if (ka[x] === kb[y]){ ops.push({ type:"same", text:b[y] }); x++; y++; }
+    else if (dp[x + 1][y] >= dp[x][y + 1]){ ops.push({ type:"del", text:a[x] }); x++; }
+    else { ops.push({ type:"add", text:b[y] }); y++; }
+  }
+  while (x < n){ ops.push({ type:"del", text:a[x] }); x++; }
+  while (y < m){ ops.push({ type:"add", text:b[y] }); y++; }
+  return { ops:ops, common:dp[0][0] };
+}
+function diffStatsRefresh(){
+  [["diffA","diffAStats"],["diffB","diffBStats"]].forEach(function(pair){
+    var t = $(pair[0]).value;
+    $(pair[1]).innerHTML =
+      '<div><b>' + Array.from(t).length.toLocaleString("ja-JP") + '</b><span>文字数</span></div>' +
+      '<div><b>' + (t === "" ? 0 : t.replace(/\r\n?/g, "\n").split("\n").length) + '</b><span>行数</span></div>';
+  });
+}
+function runDiff(){
+  var aText = $("diffA").value, bText = $("diffB").value;
+  diffStatsRefresh();
+  if (aText === "" && bText === ""){
+    showMsg("diffMsg", "比べたい文章をAとBに入れてください。");
+    $("diffResultWrap").hidden = true;
+    return;
+  }
+  var a = diffTokens(aText, diffMode), b = diffTokens(bText, diffMode);
+  var limit = diffMode === "line" ? 3000 : 4000;
+  if (a.length > limit || b.length > limit){
+    showMsg("diffMsg", "文章が長すぎるため、この比べ方では処理できません。"
+      + (diffMode !== "line" ? "「行ごと」に切り替えるか、文章を分けて試してください。" : "文章を分けて試してください。"));
+    $("diffResultWrap").hidden = true;
+    return;
+  }
+  hideMsg("diffMsg");
+  var result = diffLcs(a, b);
+  var added = result.ops.filter(function(o){ return o.type === "add"; }).length;
+  var deleted = result.ops.filter(function(o){ return o.type === "del"; }).length;
+  var unit = diffMode === "line" ? "行" : diffMode === "word" ? "単語" : "文字";
+  var similarity = (a.length + b.length) === 0 ? 100
+    : Math.round(2000 * result.common / (a.length + b.length)) / 10;
+  $("diffStats").innerHTML =
+    '<div><b>' + similarity + '%</b><span>一致率</span></div>' +
+    '<div><b>+' + added + unit + '</b><span>Bで追加</span></div>' +
+    '<div><b>−' + deleted + unit + '</b><span>Aから削除</span></div>' +
+    (added === 0 && deleted === 0 ? '<div><b>違いなし</b><span>2つの文章は同じです</span></div>' : "");
+  var out = $("diffOut");
+  if (diffMode === "line"){
+    out.innerHTML = result.ops.map(function(o){
+      var sign = o.type === "add" ? "+" : o.type === "del" ? "−" : " ";
+      return '<div class="dline ' + o.type + '"><span class="sign">' + sign + '</span><span>'
+        + (escapeHtml(o.text) || "&nbsp;") + "</span></div>";
+    }).join("");
+    diffCopyText = result.ops.map(function(o){
+      return (o.type === "add" ? "+ " : o.type === "del" ? "- " : "  ") + o.text;
+    }).join("\n");
+  } else {
+    out.innerHTML = '<div class="diff-inline">' + result.ops.map(function(o){
+      if (o.type === "add") return "<ins>" + escapeHtml(o.text) + "</ins>";
+      if (o.type === "del") return "<del>" + escapeHtml(o.text) + "</del>";
+      return escapeHtml(o.text);
+    }).join("") + "</div>";
+    diffCopyText = result.ops.map(function(o){
+      if (o.type === "add") return "[+" + o.text + "+]";
+      if (o.type === "del") return "[-" + o.text + "-]";
+      return o.text;
+    }).join("");
+  }
+  $("diffResultWrap").hidden = false;
+}
+segWire("diffMode", function(btn){
+  diffMode = btn.getAttribute("data-v");
+  if (!$("diffResultWrap").hidden) runDiff();
+});
+["diffIgnoreSpace","diffIgnoreCase"].forEach(function(id){
+  $(id).addEventListener("click", function(){
+    this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    if (!$("diffResultWrap").hidden) runDiff();
+  });
+});
+["diffA","diffB"].forEach(function(id){ $(id).addEventListener("input", diffStatsRefresh); });
+$("diffRun").addEventListener("click", runDiff);
+$("diffSample").addEventListener("click", function(){
+  $("diffA").value = "来週の会議は月曜日の10時からです。\n場所は3階の会議室です。\n資料は前日までに共有してください。\n参加者は5名の予定です。";
+  $("diffB").value = "来週の会議は火曜日の10時からです。\n場所は3階の会議室です。\n資料は前日までに共有してください。\nオンライン参加も可能です。\n参加者は6名の予定です。";
+  runDiff();
+});
+$("diffSwap").addEventListener("click", function(){
+  var tmp = $("diffA").value;
+  $("diffA").value = $("diffB").value;
+  $("diffB").value = tmp;
+  if (!$("diffResultWrap").hidden) runDiff(); else diffStatsRefresh();
+});
+$("diffClear").addEventListener("click", function(){
+  $("diffA").value = ""; $("diffB").value = "";
+  $("diffResultWrap").hidden = true; hideMsg("diffMsg"); diffStatsRefresh();
+});
+$("diffCopy").addEventListener("click", function(){
+  copyText(diffCopyText, "差分をコピーしました");
+});
+diffStatsRefresh();
+
+/* ================= 画像→PDF変換 ================= */
+var ipdfItems = [], ipdfSize = "a4", ipdfOrient = "auto",
+    ipdfPerPage = 1, ipdfFit = "contain", ipdfMargin = 24;
+function ipdfPageCount(){
+  return ipdfItems.length ? Math.ceil(ipdfItems.length / ipdfPerPage) : 0;
+}
+function renderIpdfList(){
+  var list = $("ipdfList");
+  list.innerHTML = "";
+  ipdfItems.forEach(function(item, i){
+    var row = document.createElement("div");
+    row.className = "thumb-row";
+    var img = document.createElement("img");
+    img.src = item.url; img.alt = "";
+    if (item.rotate) img.style.transform = "rotate(" + item.rotate + "deg)";
+    row.appendChild(img);
+    var name = document.createElement("span");
+    name.className = "fname";
+    name.innerHTML = escapeHtml(item.file.name)
+      + '<span class="fmeta">' + item.w + " × " + item.h + "px ／ " + fmtBytes(item.file.size)
+      + (item.rotate ? " ／ " + item.rotate + "°回転" : "") + "</span>";
+    row.appendChild(name);
+    [["↑", -1], ["↓", 1]].forEach(function(pair){
+      var b = document.createElement("button");
+      b.className = "btn"; b.textContent = pair[0];
+      b.setAttribute("aria-label", item.file.name + "を" + (pair[1] < 0 ? "上" : "下") + "へ");
+      b.disabled = (i + pair[1] < 0 || i + pair[1] >= ipdfItems.length);
+      b.addEventListener("click", function(){
+        var tmp = ipdfItems[i]; ipdfItems[i] = ipdfItems[i + pair[1]]; ipdfItems[i + pair[1]] = tmp;
+        renderIpdfList();
+      });
+      row.appendChild(b);
+    });
+    var rot = document.createElement("button");
+    rot.className = "btn"; rot.textContent = "回転";
+    rot.setAttribute("aria-label", item.file.name + "を90度回転");
+    rot.addEventListener("click", function(){
+      item.rotate = (item.rotate + 90) % 360;
+      renderIpdfList();
+    });
+    row.appendChild(rot);
+    var del = document.createElement("button");
+    del.className = "btn"; del.textContent = "削除";
+    del.addEventListener("click", function(){
+      URL.revokeObjectURL(item.url);
+      ipdfItems.splice(i, 1);
+      renderIpdfList();
+    });
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+  $("ipdfStats").innerHTML = ipdfItems.length
+    ? '<div><b>' + ipdfItems.length + '枚</b><span>選択中の画像</span></div>'
+      + '<div><b>' + ipdfPageCount() + 'ページ</b><span>できあがるPDF</span></div>'
+    : "";
+}
+wireDrop("ipdfDrop", "ipdfFile", function(files){
+  var images = files.filter(function(f){ return /^image\//.test(f.type); });
+  if (!images.length){
+    if (files.length) showMsg("ipdfMsg", "画像ファイルを選んでください。");
+    return;
+  }
+  hideMsg("ipdfMsg");
+  /* 読み込み完了順ではなく、選んだ順番のまま並べる */
+  Promise.all(images.map(function(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        resolve({ file:file, url:url, img:img,
+          w:img.naturalWidth, h:img.naturalHeight, rotate:0 });
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  })).then(function(loaded){
+    var ok = loaded.filter(Boolean);
+    var failed = loaded.length - ok.length;
+    ipdfItems = ipdfItems.concat(ok);
+    renderIpdfList();
+    if (failed && ok.length) showMsg("ipdfMsg", failed + "枚の画像を読み込めませんでした。残りの画像で変換できます。");
+    else if (failed) showMsg("ipdfMsg", "画像を読み込めませんでした。別の画像で試してください。");
+    else showMsg("ipdfMsg", ipdfItems.length + "枚の画像を選択中です。設定を確認して変換してください。", true);
+  });
+});
+segWire("ipdfSize", function(btn){ ipdfSize = btn.getAttribute("data-v"); });
+segWire("ipdfOrient", function(btn){ ipdfOrient = btn.getAttribute("data-v"); });
+segWire("ipdfPerPage", function(btn){ ipdfPerPage = parseInt(btn.getAttribute("data-v"), 10); renderIpdfList(); });
+segWire("ipdfFit", function(btn){ ipdfFit = btn.getAttribute("data-v"); });
+segWire("ipdfMargin", function(btn){ ipdfMargin = parseFloat(btn.getAttribute("data-v")); });
+$("ipdfPageNum").addEventListener("click", function(){
+  this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") === "true" ? "false" : "true");
+});
+$("ipdfClear").addEventListener("click", function(){
+  ipdfItems.forEach(function(item){ URL.revokeObjectURL(item.url); });
+  ipdfItems = []; renderIpdfList(); hideMsg("ipdfMsg");
+});
+function ipdfRenderCanvas(item, cellW, cellH){
+  /* 回転と収め方を反映したJPEG用キャンバスを作る */
+  var swapped = item.rotate === 90 || item.rotate === 270;
+  var srcW = swapped ? item.h : item.w;
+  var srcH = swapped ? item.w : item.h;
+  var maxEdge = 2000;
+  var scale = Math.min(1, maxEdge / Math.max(srcW, srcH));
+  var cropX = 0, cropY = 0, cropW = srcW, cropH = srcH;
+  if (ipdfFit === "fill"){
+    var cellAspect = cellW / cellH, srcAspect = srcW / srcH;
+    if (srcAspect > cellAspect){ cropW = srcH * cellAspect; cropX = (srcW - cropW) / 2; }
+    else { cropH = srcW / cellAspect; cropY = (srcH - cropH) / 2; }
+  }
+  var canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(cropW * scale));
+  canvas.height = Math.max(1, Math.round(cropH * scale));
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.translate(-cropX, -cropY);
+  if (item.rotate === 90){ ctx.translate(item.h, 0); ctx.rotate(Math.PI / 2); }
+  else if (item.rotate === 180){ ctx.translate(item.w, item.h); ctx.rotate(Math.PI); }
+  else if (item.rotate === 270){ ctx.translate(0, item.w); ctx.rotate(-Math.PI / 2); }
+  ctx.drawImage(item.img, 0, 0, item.w, item.h);
+  ctx.restore();
+  return canvas;
+}
+$("ipdfConvert").addEventListener("click", function(){
+  if (!ipdfItems.length){
+    showMsg("ipdfMsg", "先に画像を選んでください。");
+    return;
+  }
+  var btn = $("ipdfConvert");
+  btn.disabled = true; btn.textContent = "変換中…";
+  var withPageNum = $("ipdfPageNum").getAttribute("aria-pressed") === "true";
+  ensureLibs(["pdfLib"]).then(function(){
+    return PDFLib.PDFDocument.create();
+  }).then(function(doc){
+    var size = PDF_PAGE_SIZES[ipdfSize] || PDF_PAGE_SIZES.a4;
+    var cols = ipdfPerPage === 4 ? 2 : 1;
+    var rows = ipdfPerPage === 1 ? 1 : 2;
+    var chain = Promise.resolve(), pageNo = 0;
+    for (var p = 0; p < ipdfItems.length; p += ipdfPerPage){
+      (function(start){
+        chain = chain.then(function(){
+          var group = ipdfItems.slice(start, start + ipdfPerPage);
+          var landscape;
+          if (ipdfOrient === "landscape") landscape = true;
+          else if (ipdfOrient === "portrait") landscape = false;
+          else if (ipdfPerPage === 1){
+            var it = group[0], sw = it.rotate === 90 || it.rotate === 270;
+            landscape = (sw ? it.h : it.w) > (sw ? it.w : it.h);
+          } else landscape = false;
+          var pageW = landscape ? size[1] : size[0];
+          var pageH = landscape ? size[0] : size[1];
+          var page = doc.addPage([pageW, pageH]);
+          pageNo++;
+          var gap = ipdfMargin > 0 ? 12 : 0;
+          var cellW = (pageW - ipdfMargin * 2 - gap * (cols - 1)) / cols;
+          var cellH = (pageH - ipdfMargin * 2 - gap * (rows - 1)) / rows;
+          var inner = Promise.resolve();
+          group.forEach(function(item, gi){
+            inner = inner.then(function(){
+              showMsg("ipdfMsg", "変換中… " + (start + gi + 1) + " / " + ipdfItems.length
+                + "（" + item.file.name + "）", true);
+              var canvas = ipdfRenderCanvas(item, cellW, cellH);
+              return new Promise(function(resolve){ canvas.toBlob(resolve, "image/jpeg", 0.88); })
+                .then(function(blob){ return blob.arrayBuffer(); })
+                .then(function(buf){ return doc.embedJpg(buf); })
+                .then(function(jpg){
+                  var col = gi % cols, rowIdx = Math.floor(gi / cols);
+                  var cellX = ipdfMargin + col * (cellW + gap);
+                  var cellTop = pageH - ipdfMargin - rowIdx * (cellH + gap);
+                  var w, h;
+                  if (ipdfFit === "fill"){ w = cellW; h = cellH; }
+                  else {
+                    var s = Math.min(cellW / jpg.width, cellH / jpg.height);
+                    w = jpg.width * s; h = jpg.height * s;
+                  }
+                  page.drawImage(jpg, {
+                    x: cellX + (cellW - w) / 2,
+                    y: cellTop - cellH + (cellH - h) / 2,
+                    width: w, height: h
+                  });
+                });
+            });
+          });
+          return inner.then(function(){
+            if (withPageNum){
+              page.drawText("- " + pageNo + " -", {
+                x: pageW / 2 - 14, y: 18, size: 9,
+                color: PDFLib.rgb(0.48, 0.54, 0.6)
+              });
+            }
+          });
+        });
+      })(p);
+    }
+    return chain.then(function(){ return doc.save(); })
+      .then(function(bytes){ return { bytes:bytes, pages:pageNo }; });
+  }).then(function(result){
+    var name = ($("ipdfName").value.trim() || "画像まとめ").replace(/[\\/:*?"<>|]/g, "_");
+    download(name + ".pdf", new Blob([result.bytes], { type:"application/pdf" }));
+    showMsg("ipdfMsg", ipdfItems.length + "枚の画像を" + result.pages + "ページのPDFに変換しました。", true);
+    toast("PDFをダウンロードしました");
+  }).catch(function(err){
+    showMsg("ipdfMsg", err && err.message ? err.message
+      : "PDFの作成に失敗しました。画像の枚数や大きさを減らして試してください。");
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "PDFに変換してダウンロード";
+  });
+});
+
+/* ================= ルーレット・抽選 ================= */
+var rlMode = "wheel", rlDup = "no", rlRotation = 0,
+    rlSpinning = false, rlHistory = [], rlLastWinners = [];
+var RL_COLORS = ["#1d4fd7","#0d7a55","#b03a7a","#c25e10","#6a3fd4","#0e7490",
+                 "#a16207","#c0392b","#2563eb","#059669","#db2777","#ea580c"];
+function rlParseEntries(){
+  return $("rlEntries").value.split(/\r?\n/).map(function(line){
+    var t = line.trim();
+    if (!t) return null;
+    var m = /^(.*?)[*＊x×]\s*(\d+(?:\.\d+)?)\s*$/.exec(t);
+    if (m && m[1].trim()) return { name:m[1].trim(), weight:Math.max(0.1, parseFloat(m[2])) };
+    return { name:t, weight:1 };
+  }).filter(Boolean);
+}
+function rlRandom(){
+  if (window.crypto && crypto.getRandomValues){
+    var buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0] / 4294967296;
+  }
+  return Math.random();
+}
+function rlPickWeighted(entries){
+  var total = entries.reduce(function(s, e){ return s + e.weight; }, 0);
+  var r = rlRandom() * total;
+  for (var i = 0; i < entries.length; i++){
+    r -= entries[i].weight;
+    if (r < 0) return i;
+  }
+  return entries.length - 1;
+}
+function rlDrawWheel(){
+  var canvas = $("rlCanvas"), ctx = canvas.getContext("2d");
+  var entries = rlParseEntries();
+  var size = canvas.width, cx = size / 2, cy = size / 2, radius = size / 2 - 8;
+  ctx.clearRect(0, 0, size, size);
+  if (!entries.length){
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = "#d8e0e7"; ctx.fill();
+    ctx.fillStyle = "#5b6b7a";
+    ctx.font = "700 30px 'Zen Kaku Gothic New',sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("候補を入れてください", cx, cy);
+    return;
+  }
+  var total = entries.reduce(function(s, e){ return s + e.weight; }, 0);
+  var angle = rlRotation - Math.PI / 2;
+  entries.forEach(function(entry, i){
+    var sweep = Math.PI * 2 * entry.weight / total;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, angle, angle + sweep);
+    ctx.closePath();
+    ctx.fillStyle = RL_COLORS[i % RL_COLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.85)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    if (entries.length <= 24 && sweep > 0.12){
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + sweep / 2);
+      ctx.fillStyle = "#ffffff";
+      var fontSize = entries.length <= 8 ? 30 : entries.length <= 14 ? 24 : 19;
+      ctx.font = "900 " + fontSize + "px 'Zen Kaku Gothic New',sans-serif";
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      var label = entry.name;
+      var maxW = radius - 56;
+      while (label.length > 1 && ctx.measureText(label).width > maxW){
+        label = label.slice(0, -1);
+      }
+      if (label !== entry.name) label += "…";
+      ctx.fillText(label, radius - 18, 0);
+      ctx.restore();
+    }
+    angle += sweep;
+  });
+  ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff"; ctx.fill();
+  ctx.strokeStyle = "rgba(18,38,58,.25)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#16202b";
+  ctx.font = "900 22px 'Zen Kaku Gothic New',sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("抽選", cx, cy);
+}
+function rlShowWinners(winners, title){
+  rlLastWinners = winners;
+  $("rlResultTitle").textContent = title;
+  $("rlWinnersList").innerHTML = winners.map(function(name, i){
+    return '<div class="winner-item"><span class="rank">' + (i + 1) + "</span>"
+      + escapeHtml(name) + "</div>";
+  }).join("");
+  $("rlResultWrap").hidden = false;
+}
+function rlAddHistory(names){
+  names.forEach(function(n){ rlHistory.push(n); });
+  $("rlHistory").innerHTML = rlHistory.map(function(n){
+    return "<li>" + escapeHtml(n) + "</li>";
+  }).join("");
+  $("rlHistoryWrap").hidden = rlHistory.length === 0;
+}
+function rlRemoveFromEntries(name){
+  var lines = $("rlEntries").value.split(/\r?\n/);
+  var removed = false;
+  var kept = lines.filter(function(line){
+    if (removed) return true;
+    var t = line.trim();
+    var m = /^(.*?)[*＊x×]\s*(\d+(?:\.\d+)?)\s*$/.exec(t);
+    var entryName = m && m[1].trim() ? m[1].trim() : t;
+    if (entryName === name){ removed = true; return false; }
+    return true;
+  });
+  $("rlEntries").value = kept.join("\n");
+}
+$("rlEntries").addEventListener("input", rlDrawWheel);
+segWire("rlMode", function(btn){
+  rlMode = btn.getAttribute("data-v");
+  $("rlWheelWrap").hidden = rlMode !== "wheel";
+  $("rlDrawWrap").hidden = rlMode !== "draw";
+  $("rlWheelOpts").hidden = rlMode !== "wheel";
+  $("rlDrawOpts").hidden = rlMode !== "draw";
+  if (rlMode === "wheel") rlDrawWheel();
+});
+segWire("rlDup", function(btn){ rlDup = btn.getAttribute("data-v"); });
+$("rlRemoveWinner").addEventListener("click", function(){
+  this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") === "true" ? "false" : "true");
+});
+$("rlSample").addEventListener("click", function(){
+  $("rlEntries").value = "特賞*1\n1等*2\n2等*3\n3等*5\nはずれ*9";
+  rlDrawWheel(); hideMsg("rlMsg");
+});
+$("rlShuffle").addEventListener("click", function(){
+  var lines = $("rlEntries").value.split(/\r?\n/).filter(function(l){ return l.trim(); });
+  for (var i = lines.length - 1; i > 0; i--){
+    var j = Math.floor(rlRandom() * (i + 1));
+    var tmp = lines[i]; lines[i] = lines[j]; lines[j] = tmp;
+  }
+  $("rlEntries").value = lines.join("\n");
+  rlDrawWheel();
+});
+$("rlClearEntries").addEventListener("click", function(){
+  $("rlEntries").value = ""; rlDrawWheel();
+});
+$("rlSpin").addEventListener("click", function(){
+  if (rlSpinning) return;
+  var entries = rlParseEntries();
+  if (entries.length < 2){
+    showMsg("rlMsg", "候補を2つ以上入れてください。");
+    return;
+  }
+  hideMsg("rlMsg");
+  var winnerIdx = rlPickWeighted(entries);
+  var total = entries.reduce(function(s, e){ return s + e.weight; }, 0);
+  var startAngle = 0;
+  for (var i = 0; i < winnerIdx; i++) startAngle += Math.PI * 2 * entries[i].weight / total;
+  var sweep = Math.PI * 2 * entries[winnerIdx].weight / total;
+  /* 当選区画の中心が真上（ポインター）に来る回転量 */
+  var targetInTurn = -(startAngle + sweep / 2);
+  var currentTurn = ((rlRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  var targetTurn = ((targetInTurn % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  var delta = targetTurn - currentTurn;
+  if (delta < 0) delta += Math.PI * 2;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var spins = reduced ? 0 : Math.PI * 2 * (5 + Math.floor(rlRandom() * 3));
+  var from = rlRotation, to = rlRotation + spins + delta;
+  var duration = reduced ? 60 : 4600;
+  var startTime = null;
+  rlSpinning = true;
+  $("rlSpin").disabled = true;
+  $("rlSpin").textContent = "回転中…";
+  function frame(ts){
+    if (startTime === null) startTime = ts;
+    var t = Math.min(1, (ts - startTime) / duration);
+    var eased = 1 - Math.pow(1 - t, 4);
+    rlRotation = from + (to - from) * eased;
+    rlDrawWheel();
+    if (t < 1){ requestAnimationFrame(frame); return; }
+    rlRotation = to;
+    rlDrawWheel();
+    rlSpinning = false;
+    $("rlSpin").disabled = false;
+    $("rlSpin").textContent = "回す！";
+    var winner = entries[winnerIdx].name;
+    rlShowWinners([winner], "当選！");
+    rlAddHistory([winner]);
+    if ($("rlRemoveWinner").getAttribute("aria-pressed") === "true"){
+      rlRemoveFromEntries(winner);
+      var rest = rlParseEntries().length;
+      if (rest === 1) showMsg("rlMsg", "残りの候補は1つになりました。最後の1つが次の順番です。", true);
+      else if (rest === 0) showMsg("rlMsg", "候補をすべて引き終えました。", true);
+      rlDrawWheel();
+    }
+  }
+  requestAnimationFrame(frame);
+});
+$("rlDraw").addEventListener("click", function(){
+  var entries = rlParseEntries();
+  if (entries.length < 1){
+    showMsg("rlMsg", "候補を入れてください。");
+    return;
+  }
+  var count = Math.max(1, Math.floor(parseFloat($("rlWinners").value) || 1));
+  if (rlDup === "no" && count > entries.length){
+    showMsg("rlMsg", "重複当選なしの場合、当選人数は候補の数（" + entries.length + "）以下にしてください。");
+    return;
+  }
+  hideMsg("rlMsg");
+  var pool = entries.slice(), winners = [];
+  for (var i = 0; i < count; i++){
+    var idx = rlPickWeighted(pool);
+    winners.push(pool[idx].name);
+    if (rlDup === "no") pool.splice(idx, 1);
+  }
+  var btn = $("rlDraw");
+  btn.disabled = true;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticks = reduced ? 0 : 14, tick = 0;
+  function cycle(){
+    if (tick < ticks){
+      $("rlDrawFace").textContent = entries[Math.floor(rlRandom() * entries.length)].name;
+      tick++;
+      setTimeout(cycle, 55 + tick * 9);
+      return;
+    }
+    $("rlDrawFace").textContent = winners[0] + (winners.length > 1 ? " ほか" : "");
+    btn.disabled = false;
+    rlShowWinners(winners, winners.length > 1 ? "抽選結果（" + winners.length + "件）" : "当選！");
+    rlAddHistory(winners);
+  }
+  cycle();
+});
+$("rlCopy").addEventListener("click", function(){
+  if (!rlLastWinners.length) return;
+  copyText(rlLastWinners.map(function(n, i){ return (i + 1) + ". " + n; }).join("\n"),
+    "結果をコピーしました");
+});
+$("rlCopyHistory").addEventListener("click", function(){
+  copyText(rlHistory.map(function(n, i){ return (i + 1) + ". " + n; }).join("\n"),
+    "履歴をコピーしました");
+});
+$("rlResetHistory").addEventListener("click", function(){
+  rlHistory = [];
+  $("rlHistory").innerHTML = "";
+  $("rlHistoryWrap").hidden = true;
+  $("rlResultWrap").hidden = true;
+  rlLastWinners = [];
+  toast("履歴をリセットしました");
+});
+if (!$("rlEntries").value){
+  $("rlEntries").value = "りんご\nみかん\nぶどう\nもも\nメロン\nいちご";
+}
+rlDrawWheel();
 })();
 </script>
 </body>
